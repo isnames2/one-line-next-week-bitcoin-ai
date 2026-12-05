@@ -15,6 +15,13 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate: the entry must be a single line of 1-280 characters. A sentence
+    # outside that range is invalid for the bounty, so fail loudly instead
+    # of writing a bad entry.
+    if not 1 <= len(ENTRY) <= 280:
+        raise SystemExit(
+            f"entry must be 1-280 chars, got {len(ENTRY)}"
+        )
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
